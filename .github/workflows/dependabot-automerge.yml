@@ -1,0 +1,10 @@
+name: Dependabot Auto-Merge
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  call-automerge:
+    uses: facile-it/.github/.github/workflows/reusable-dependabot-automerge.yml@main
