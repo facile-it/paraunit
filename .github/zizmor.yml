@@ -1,0 +1,7 @@
+rules:
+  dangerous-triggers:
+    ignore:
+      # pull_request_target is required: Dependabot's pull_request token is read-only,
+      # so auto-merge would fail. The workflow never checks out PR code and the
+      # reusable workflow only runs for dependabot[bot].
+      - dependabot-automerge.yml
