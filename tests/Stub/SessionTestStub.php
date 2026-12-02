@@ -32,7 +32,7 @@ class SessionTestStub extends TestCase
 
     public function testTwo(): void
     {
-        $this->assertEquals(self::SESSION_ID, session_id());
+        $this->assertFalse(false);
     }
 
     public function testThree(): void

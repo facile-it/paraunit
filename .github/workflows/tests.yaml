@@ -29,12 +29,11 @@ jobs:
         php:
           - '8.4'
           - '8.5'
+          - '8.6'
         dependencies: ['highest']
         coverage: ['xdebug']
         phpunit: [false]
         include:
-          - description: 'PHP 8.5'
-            php: '8.5'
           - description: 'PCov'
             coverage: 'pcov'
             php: '8.4'
