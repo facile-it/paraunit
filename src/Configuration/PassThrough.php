@@ -30,6 +30,10 @@ class PassThrough
         '--display-errors',
         '--validate-configuration',
         '--list-test-ids',
+        '--json',
+        '--log-json',
+        '--details-limit',
+        '--show-effective-configuration',
     ];
 
     /** @var list<string> */

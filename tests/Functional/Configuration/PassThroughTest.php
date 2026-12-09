@@ -112,6 +112,9 @@ class PassThroughTest extends BaseFunctionalTestCase
             // not useful - they do not produce meaningful changes
             ['--teamcity'],
             ['--testdox'],
+            ['--json'],
+            ['--log-json'],
+            ['--details-limit'],
             // not useful - they skip test execution
             ['--atleast-version'],
             ['--check-version'],
@@ -124,6 +127,7 @@ class PassThroughTest extends BaseFunctionalTestCase
             ['--check-php-configuration'],
             ['--validate-configuration'],
             ['--list-test-ids'],
+            ['--show-effective-configuration'],
             // not useful - baseline cannot be merged
             ['--generate-baseline'],
             // not useful - files recap is always useful
@@ -191,6 +195,8 @@ class PassThroughTest extends BaseFunctionalTestCase
             ['--ignore-baseline'],
             ['--test-suffix'],
             ['--exclude-testsuite'],
+            ['--random-seed'],
+            ['--triggering-tests-limit'],
         ];
     }
 
@@ -259,6 +265,7 @@ class PassThroughTest extends BaseFunctionalTestCase
             '--without-file-view',
             '--branch-coverage',
             '--disable-coverage-targeting',
+            '--gaps-only',
         ];
     }
 }
