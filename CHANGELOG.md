@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. For previou
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 ## Unreleased
+* Disallow passthrough of four of the new CLI options introduced by PHPUnit 13.5:
+  * `--json`
+  * `--log-json`
+  * `--details-limit`
+  * `--show-effective-configuration`
 * ...
 
 ## [2.13.0] - 2026-10-02
