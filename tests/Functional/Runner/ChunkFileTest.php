@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Runner;
 
+use Tests\Stub\EntityManagerClosedTestStub;
+use Tests\Stub\MySQLDeadLockTestStub;
+use Tests\Stub\MySQLLockTimeoutTestStub;
+use Tests\Stub\PostgreSQLDeadLockTestStub;
+use Tests\Stub\SQLiteDeadLockTestStub;
+use Tests\Stub\RaisingNoticeTestStub;
+use Tests\Stub\TestBTestStubSigInt;
+use Tests\Stub\TestCTestStubSigInt;
 use Paraunit\Bin\Paraunit;
 use Paraunit\Runner\ChunkFile;
 use Paraunit\Runner\Runner;
@@ -66,16 +74,16 @@ class ChunkFileTest extends BaseIntegrationTestCase
             ' chunks with RETRIED:',
         ]);
 
-        $this->assertStringContainsString('Tests\Stub\EntityManagerClosedTestStub::testBrokenTest', $outputText);
+        $this->assertStringContainsString(EntityManagerClosedTestStub::class . '::testBrokenTest', $outputText);
         $this->assertStringContainsString('Blah Blah The EntityManager is closed Blah Blah', $outputText);
 
-        $this->assertStringContainsString('Tests\Stub\MySQLDeadLockTestStub::testBrokenTest', $outputText);
+        $this->assertStringContainsString(MySQLDeadLockTestStub::class . '::testBrokenTest', $outputText);
         $this->assertStringContainsString('SQLSTATE[HY000]: General error: Deadlock found; try restarting transaction', $outputText);
 
-        $this->assertStringContainsString('Tests\Stub\MySQLLockTimeoutTestStub::testBrokenTest', $outputText);
+        $this->assertStringContainsString(MySQLLockTimeoutTestStub::class . '::testBrokenTest', $outputText);
         $this->assertStringContainsString('SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction', $outputText);
 
-        $this->assertStringContainsString('Tests\Stub\PostgreSQLDeadLockTestStub::testBrokenTest', $outputText);
+        $this->assertStringContainsString(PostgreSQLDeadLockTestStub::class . '::testBrokenTest', $outputText);
         $this->assertStringContainsString('SQLSTATE[40P01]: Deadlock detected: 7 ERROR:  deadlock detected', $outputText);
 
         $this->assertStringContainsString("Tests\Stub\RaisingNoticeTestStub::testRaise with data set #0", $outputText);
@@ -84,13 +92,13 @@ class ChunkFileTest extends BaseIntegrationTestCase
 
         $this->assertStringContainsString("Tests\Stub\RaisingNoticeTestStub::testRaise with data set #2", $outputText);
 
-        $this->assertStringContainsString('Tests\Stub\SQLiteDeadLockTestStub::testBrokenTest', $outputText);
+        $this->assertStringContainsString(SQLiteDeadLockTestStub::class . '::testBrokenTest', $outputText);
 
-        $this->assertStringContainsString('Tests\Stub\RaisingNoticeTestStub::testVarDump', $outputText);
+        $this->assertStringContainsString(RaisingNoticeTestStub::class . '::testVarDump', $outputText);
 
         if ('disabled' !== getenv('SYMFONY_DEPRECATIONS_HELPER')) {
             $this->assertStringContainsString('There was 1 error:', $outputText);
-            $this->assertStringContainsString('Tests\Stub\PostgreSQLDeadLockTestStub::testBrokenTest', $outputText);
+            $this->assertStringContainsString(PostgreSQLDeadLockTestStub::class . '::testBrokenTest', $outputText);
             $this->assertStringContainsString('Exception: SQLSTATE[40P01]: Deadlock detected: 7 ERROR:  deadlock detected', $outputText);
 
             $this->assertStringContainsString('Remaining self deprecation notices (3)', $outputText);
@@ -157,8 +165,8 @@ class ChunkFileTest extends BaseIntegrationTestCase
             '2 chunks with RISKY OUTCOME:',
         ]);
 
-        $this->assertStringContainsString('Tests\Stub\TestBTestStubSigInt::testBrokenTest', $outputText);
-        $this->assertStringContainsString('Tests\Stub\TestCTestStubSigInt::testBrokenTest', $outputText);
+        $this->assertStringContainsString(TestBTestStubSigInt::class . '::testBrokenTest', $outputText);
+        $this->assertStringContainsString(TestCTestStubSigInt::class . '::testBrokenTest', $outputText);
         $this->assertStringContainsString('This test did not perform any assertions', $outputText);
 
         /** @var ChunkFile $chunkFileService */
